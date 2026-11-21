@@ -1,7 +1,7 @@
 import { menuItems } from "./menuData.js";
-import { check } from "./check.js";
+import { check, summary } from "./check.js";
 import {
-getCategoryTotals, getPriceRange, groupNamesByCategory
+getCategoryTotals, getPriceRange, groupNamesByCategory, hasCheapSpicyItem
 } from "./day02-variation.js";
 console.log("Day 2 variation checks");
 check("category totals", getCategoryTotals(menuItems), {
@@ -16,7 +16,7 @@ check("names by category: Drinks", groupNamesByCategory(menuItems)?.Drinks, ["Le
 check("names by category: keys", Object.keys(groupNamesByCategory(menuItems) ?? {}), [
 "Starters", "Pizza", "Mains", "Desserts", "Drinks",
 ]);
-// check("cheap spicy: up to 9", hasCheapSpicyItem(menuItems, 9), true);
-// check("cheap spicy: up to 8", hasCheapSpicyItem(menuItems, 8), false);
-// check("cheap spicy: empty", hasCheapSpicyItem([], 100), false);
-// summary();
+check("cheap spicy: up to 9", hasCheapSpicyItem(menuItems, 9), true);
+check("cheap spicy: up to 8", hasCheapSpicyItem(menuItems, 8), false);
+check("cheap spicy: empty", hasCheapSpicyItem([], 100), false);
+summary();

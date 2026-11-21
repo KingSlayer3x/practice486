@@ -21,3 +21,7 @@ export function groupNamesByCategory(items){
         return acc;
     }, {})
 }
+
+export function hasCheapSpicyItem(items, maxPrice){
+    return items.some((item) => item.spicy && item.price <= maxPrice)
+}
